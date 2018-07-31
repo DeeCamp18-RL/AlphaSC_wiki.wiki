@@ -3,3 +3,14 @@ https://github.com/DeeCamp18-RL/AlphaSC_wiki/tree/master/pysc2-1.2-docs
 
 ### PySC2 tutorial
 [Tutorials for building a PySC2 bot](https://github.com/skjb/pysc2-tutorial)
+
+### 如何编写PySC2
+根据pysc2-1.2\pysc2\agents\base_agent.py，推测我们需要实现的方法有如下4个：
+* __init__(self)
+* setup(self, obs_spec, action_spec)
+* reset(self)
+* step(self, obs)
+
+其中，自定agent至少要实现的是step，这个函数接收obs（对外界的observation, defined in pysc2.lib.features），
+返回一个Action.
+[ref link](https://chatbotslife.com/building-a-basic-pysc2-agent-b109cde1477c)
