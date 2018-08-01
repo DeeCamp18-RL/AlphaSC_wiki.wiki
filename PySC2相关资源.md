@@ -48,17 +48,17 @@ shape为0的项表示长度可变，如available_actions就是一个可变长度
     11. spent_minerals
     12. spent_vespene
 * player: 11维Tensor，给定player的相关信息
-    * player_id
-    * minerals：矿物储量
-    * vespene：气储量
-    * food used (otherwise known as supply)：当前人口
-    * food cap：人口上限
-    * food used by army：战斗人口
-    * food used by workers：农民人口
-    * idle worker count：空闲农民数量
-    * army count：军队数量（这里跟人口不一样，因为例如神族一个龙骑占2人口）
-    * warp gate count (for protoss)：P的传送门数量
-    * larva count (for zerg)：Z的幼虫数量
+    0. player_id
+    1. minerals：矿物储量
+    2. vespene：气储量
+    3. food used (otherwise known as supply)：当前人口
+    4. food cap：人口上限
+    5. food used by army：战斗人口
+    6. food used by workers：农民人口
+    7. idle worker count：空闲农民数量
+    8. army count：军队数量（这里跟人口不一样，因为例如神族一个龙骑占2人口）
+    9. warp gate count (for protoss)：P的传送门数量
+    10. larva count (for zerg)：Z的幼虫数量
 * control_groups：(10,2)维Tensor
     * (10,2)中的那个2维含义分别是leader_unit_type和单位数量
 * single_select: 选中的单个单位的信息，(1, 7)维Tensor，仅当只选中一个单位时有效
