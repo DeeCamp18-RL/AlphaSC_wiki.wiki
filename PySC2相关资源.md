@@ -34,7 +34,7 @@ shape为0的项表示长度可变，如available_actions就是一个可变长度
     * out["game_loop"] = np.array([obs.game_loop], dtype=np.int32)
     * 具体什么含义我也不知道
 * score_cumulative: 长度为13的数组，表示累计的分数，可以以其变化量来计算reward，按照顺序每个维度的含义为
-    0. 累积分数
+    1. 累积分数
     1. idle_production_time
     2. idle_worker_time
     3. total_value_units
@@ -48,7 +48,7 @@ shape为0的项表示长度可变，如available_actions就是一个可变长度
     11. spent_minerals
     12. spent_vespene
 * player: 11维Tensor，给定player的相关信息
-    0. player_id
+    1. player_id
     1. minerals：矿物储量
     2. vespene：气储量
     3. food used (otherwise known as supply)：当前人口
@@ -62,7 +62,7 @@ shape为0的项表示长度可变，如available_actions就是一个可变长度
 * control_groups：(10,2)维Tensor
     * (10,2)中的那个2维含义分别是leader_unit_type和单位数量
 * single_select: 选中的单个单位的信息，(1, 7)维Tensor，仅当只选中一个单位时有效
-    0. 单位种类
+    1. 单位种类
     1. player_relative
     2. 生命值
     3. 护盾值
@@ -77,10 +77,10 @@ shape为0的项表示长度可变，如available_actions就是一个可变长度
 
 ### 如何编写PySC2
 根据pysc2-1.2\pysc2\agents\base_agent.py，推测我们需要实现的方法有如下4个：
-* __init__(self)
-* setup(self, obs_spec, action_spec)
-* reset(self)
-* step(self, obs)
+* `__init__(self)`
+* `setup(self, obs_spec, action_spec)`
+* `reset(self)`
+* `step(self, obs)`
 
 其中，自定agent至少要实现的是step，这个函数接收obs（对外界的observation, defined in pysc2.lib.features），
 返回一个Action.
