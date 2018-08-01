@@ -1,1 +1,1 @@
-AlphaSC_wiki/pysc2-1.2-docs/Action_List.py
+https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/pysc2-1.2-docs/Action_List.py
