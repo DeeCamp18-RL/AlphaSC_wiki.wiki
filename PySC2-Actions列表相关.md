@@ -1,5 +1,5 @@
 ### 所有的Action的列表：
-https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/pysc2-1.2-docs/Action_List.py  
+https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/pysc2-1.2-docs/Action_List.txt  
 List中每一行的解读方式：  
 `<function id>/<function name>(<type id>/<type name> [<value size>, *]; *)`   
 例如：
