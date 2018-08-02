@@ -1,4 +1,5 @@
-# Sample minibatch from the memory  
+``` python
+# Sample minibatch from the memory
 minibatch = random.sample(self.memory, batch_size)  
 # Extract informations from each memory  
 for state, action, reward, next_state, done in minibatch:  
@@ -15,3 +16,4 @@ for state, action, reward, next_state, done in minibatch:
     target_f[0][action] = target  
     # Train the Neural Net with the state and target_f  
     self.model.fit(state, target_f, epochs=1, verbose=0)  
+```
