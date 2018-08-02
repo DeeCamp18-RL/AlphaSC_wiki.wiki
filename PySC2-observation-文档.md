@@ -2,25 +2,26 @@
 agent的reward函数接收一个obs（observation），这个observation是一个dictionary，
 其中的字典项以及其shape见下述代码（pysc2-1.2\pysc2\lib\features.py），
 shape为0的项表示长度可变，如available_actions就是一个可变长度的Tensor（当成数组就行）。
-> {  
->     "screen": (len(SCREEN_FEATURES),  
->                 self._screen_size_px.y,  
->                 self._screen_size_px.x),  
->     "minimap": (len(MINIMAP_FEATURES),  
->                 self._minimap_size_px.y,  
->                 self._minimap_size_px.x),  
->     "player": (11,),  
->     "game_loop": (1,),  
->     "score_cumulative": (13,),  
->     "available_actions": (0,),  
->     "single_select": (0, 7),  # Actually only (n, 7) for n in (0, 1)  
->     "multi_select": (0, 7),  
->     "cargo": (0, 7),  
->     "cargo_slots_available": (1,),  
->     "build_queue": (0, 7),  
->     "control_groups": (10, 2),  
-> }
-
+``` python
+{  
+    "screen": (len(SCREEN_FEATURES),  
+                self._screen_size_px.y,  
+                self._screen_size_px.x),  
+    "minimap": (len(MINIMAP_FEATURES),  
+                self._minimap_size_px.y,  
+                self._minimap_size_px.x),  
+    "player": (11,),  
+    "game_loop": (1,),  
+    "score_cumulative": (13,),  
+    "available_actions": (0,),  
+    "single_select": (0, 7),  # Actually only (n, 7) for n in (0, 1)  
+    "multi_select": (0, 7),  
+    "cargo": (0, 7),  
+    "cargo_slots_available": (1,),  
+    "build_queue": (0, 7),  
+    "control_groups": (10, 2),  
+}
+```
 每一项的具体内容为（根据pysc2-1.2\pysc2\lib\features.py里的transform_obs函数定义）：
 * screen: screen的各层，具体见文档environment.md
 * minimap: minimap的各层，具体见文档environment.md
