@@ -14,8 +14,8 @@ obs_spec: 得到各种obs内容的描述
 from pysc2.env import sc2_env
 ```
 ### environment.StepType.LAST
-**return** bool    
-**description**  游戏是否结束
+**return**: bool    
+**description**:  游戏是否结束
 ```python
 hasEnded = sc2_env.environment.StepType.LAST
 ```
