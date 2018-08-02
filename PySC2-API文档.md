@@ -15,7 +15,7 @@ env = sc2_env.SC2Env(**self._kwargs)
 ```
 action调用
 ```
-env.step()  
+env.step(actions.FunctionCall(action_id, [aciton_args]))  
 ```
 
 ## pysc2.lib
