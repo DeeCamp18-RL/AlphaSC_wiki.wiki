@@ -2,7 +2,8 @@
 https://github.com/DeeCamp18-RL/AlphaSC_wiki/tree/master/pysc2-1.2-docs
 
 ### PySC2 tutorial
-[Tutorials for building a PySC2 bot](https://github.com/skjb/pysc2-tutorial)
+[Tutorials for building a PySC2 bot](https://github.com/skjb/pysc2-tutorial)  
+[迈向通用人工智能：星际争霸2人工智能研究环境SC2LE完全入门指南](https://zhuanlan.zhihu.com/p/28434323)
 
 ### PySC2 observation文档
 agent的reward函数接收一个obs（observation），这个observation是一个dictionary，
