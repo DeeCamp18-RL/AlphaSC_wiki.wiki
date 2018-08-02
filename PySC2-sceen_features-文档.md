@@ -1,6 +1,9 @@
 ## ScreenFeatures调用说明
-ScreenFeatures被封装成了一个类，如果想获取期中的某一层的具体属性，请使用   
-SCREEN_FEATURES.features_name.args_name
+ScreenFeatures被封装成了一个类，如果想获取期中的某一层的具体属性，请使用
+```python
+from pysc2.lib import features
+features.SCREEN_FEATURES.features_name.args_name
+```
 features_name:
 ```python
 [   "height_map", "visibility_map", "creep", "power", "player_id",
