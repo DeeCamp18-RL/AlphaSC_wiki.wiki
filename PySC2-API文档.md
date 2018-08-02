@@ -12,7 +12,7 @@ return: env
 description: 初始化创建
 ``` python
 from pysc2.env import sc2_env
-env = sc2_env.SC2Env(**self._kwargs)
+env = sc2_env.SC2Env(**kwargs)
 ```
 ### sc2_env.SC2Env.step([actions])
 return: obs    
@@ -20,7 +20,7 @@ description: 运行一步action
 ``` python
 from pysc2.lib import actions
 from pysc2.env import sc2_env
-env = sc2_env.SC2Env(**self._kwargs)
+env = sc2_env.SC2Env(**kwargs)
 obs = env.step(actions.FunctionCall(action_id, [aciton_args]))
 reward = obs.reward # 由pySC2给出的reward
 available_actions = obs.observation['available_actions']
