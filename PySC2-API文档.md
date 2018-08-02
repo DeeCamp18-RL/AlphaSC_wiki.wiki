@@ -1,21 +1,21 @@
 ## pysc2.env
 
 ### environment.StepType.LAST
-return: bool
+return: bool    
 description: 游戏是否结束
 ```python
 from pysc2.env.environment import StepType
 hasEnded = StepType.LAST
 ```
 ### sc2_env.SC2Env
-return: env
+return: env    
 description: 初始化创建
 ``` python
 from pysc2.env import sc2_env
 env = sc2_env.SC2Env(**self._kwargs)
 ```
 ### sc2_env.SC2Env.step([actions])
-return: obs
+return: obs    
 description: 运行一步action
 ``` python
 from pysc2.lib import actions
@@ -33,7 +33,7 @@ available_actions = obs.observation['available_actions']
 ## pysc2.lib
 
 ### actions.FunctionCall
-return: action
+return: action    
 description: 根据action_id和action_args，产生一个action
 ```python
 from pysc2.lib import actions
