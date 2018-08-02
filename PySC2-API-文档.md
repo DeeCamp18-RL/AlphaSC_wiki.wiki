@@ -55,7 +55,7 @@ available_actions = obs.observation['available_actions']
 from pysc2.lib import actions,features
 ```
 ### actions.FUNCTIONS.action_name
-return action的属性集合     
+return: action的属性集合     
 description: 通过这个函数获取id和args相关信息
 ```python
 _NO_OP = actions.FUNCTIONS.no_op.id
