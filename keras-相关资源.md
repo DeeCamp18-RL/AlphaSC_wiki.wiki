@@ -1,8 +1,8 @@
-### keras rl
+### keras RL
 
 [keras rl文档](http://keras-rl.readthedocs.io/en/latest/)
 
-### keras GPU setting
+### keras GPU
 
 在多GPU机器上和其他人共用GPU时，可以使用tensorflow设定GPU [soft_placement](https://www.tensorflow.org/guide/using_gpu#using_a_single_gpu_on_a_multi_gpu_system)（即自动给operation分配可用设备而不是单单使用特定设备）以及[allow_growth](https://www.tensorflow.org/guide/using_gpu#allowing_gpu_memory_growth)（即基于运行时情况动态分配GPU显存而非默认的分配GPU全部显存）。
 
