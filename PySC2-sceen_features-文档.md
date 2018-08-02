@@ -1,5 +1,5 @@
 ## ScreenFeatures调用说明
-ScreenFeatures被封装成了一个类，如果想获取期中的某一层的具体属性，请使用
+ScreenFeatures被封装成了一个类，如果想获取其中的某一层的具体属性，请使用
 ```python
 from pysc2.lib import features
 features.SCREEN_FEATURES.features_name.args_name
