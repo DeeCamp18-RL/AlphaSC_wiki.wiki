@@ -1,9 +1,9 @@
-## 参考文献
+## 文献
 [Playing Atari with Deep Reinforcement Learning DeepMind](https://arxiv.org/abs/1312.5602)
 
 [Reproduction of Deepmind’s StarCraft II Research by Using Tensorforce and Gym](https://costa.sh/SC2AI/)
 
-## 参考git
+## Git
 [SC2AI](https://github.com/vwxyzjn/SC2AI)
 
 [pysc2-agents](https://github.com/xhujoy/pysc2-agents)
