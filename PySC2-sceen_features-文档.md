@@ -11,7 +11,7 @@ features_name:
     "unit_hit_points_ratio", "unit_energy", "unit_energy_ratio", "unit_shields",
     "unit_shields_ratio", "unit_density", "unit_density_aa", "effects"]
 ```
-含义见：[feature-layers](https://github.com/deepmind/pysc2/blob/master/docs/environment.md#feature-layers)
+含义见：[feature-layers](https://github.com/deepmind/pysc2/blob/master/docs/environment.md#feature-layers)       
 args_name:
 ```pyton
 [   "index", "name", "layer_set", "full_name", "scale," "type", "palette", "clip"]
