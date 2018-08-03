@@ -23,8 +23,8 @@ shape为0的项表示长度可变，如available_actions就是一个可变长度
 }
 ```
 每一项的具体内容为（根据pysc2-1.2\pysc2\lib\features.py里的transform_obs函数定义）：
-* screen: screen的各层，具体见文档environment.md
-* minimap: minimap的各层，具体见文档environment.md
+* screen: screen的各层，具体见文档 [environment.md](https://github.com/deepmind/pysc2/blob/master/docs/environment.md)
+* minimap: minimap的各层，具体见文档 [environment.md](https://github.com/deepmind/pysc2/blob/master/docs/environment.md)
 * game_loop: 
     * out["game_loop"] = np.array([obs.game_loop], dtype=np.int32)
     * 具体什么含义我也不知道
