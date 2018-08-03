@@ -43,3 +43,21 @@ SC2的API并不会如游戏本体那样生成RGB像素画面，
 在游戏中，并非所有action都在任何时候可选，例如move操作仅在选中了单位时有效。
 我们在每个step提供了可用action列表给agent供其选择，选择不可用的action被当作错误，
 因此agent应当筛选它们的action以保证只进行合法的操作。
+
+我们相信在这样的设计下，PySC2相比旧有的框架的优势在于：
+* 从人类对战的replay中学习变得更简单
+* 不再要求agent对每个unit下达单独的指令，一定程度上减少了超人类APM的产生
+* The game was designed to be played with this UI, and the balance between strategic high
+level decisions, managing your economy, and controlling the army makes the game more
+interesting.
+
+## Mini-Games Task
+见wiki页面[mini games](https://github.com/DeeCamp18-RL/AlphaSC_wiki/wiki/PySC2-mini-games-%E7%AE%80%E4%BB%8B)
+
+## Raw API
+SC2也有类似Brood API的raw API，其中observation是一列表的地图上所有可见单位以及它们的属性（单位类别，所有者，坐标，hp等等），但不包括任何视觉成分。战争迷雾仍然存在，但由于没有camera，所以你可以同时看到所有可见单位。这是一个更简单也更精确的表达，但并不match人类从游戏中获取信息的方法。因此使用raw API如同作弊，因为它提供了太多额外信息。
+
+使用raw api，动作通过unit identifier直接控制单位或者group，没有选择单位这一操作的必要，这使得agent可以有超过人类的控制接口所允许的精度，因此可以实现超人类的行为。
+
+尽管我们没有使用任何来自raw api的信息来训练我们的agent，它们还是在我们发行的包中被保留，以支持特殊需求。
+
