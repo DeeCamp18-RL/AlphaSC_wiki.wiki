@@ -1,4 +1,3 @@
-# 七张图minimap简介:
 🐾 Author 🐾： miqianmimi
 ## 1.移动到灯塔：
 地图上有1个海和1个灯塔。 
