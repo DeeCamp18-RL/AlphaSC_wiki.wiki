@@ -75,4 +75,105 @@ note: paper在这里没有详细说明，我的理解是影响分数的因素是
 
 SC2的游戏界面是3D渲染的，但SC2 API并不渲染RGB图像，而是生成一组"特征图层"(feature layers)
 
-这
+这与平时看到的游戏画面有些不同，但保留了游戏核心的空间和图像信息。
+
+特征图的分辨率 N, M >= 64，过小会导致无法选中小单位，如虫族的小狗
+
+![sc2le-2](https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/wiki_images/SC2LE_2.png)
+
+特征图层分为两类：
+
+- minimap，相当于游戏界面左下角的小地图
+- screen，local camera在当前位置获取的、呈现在游戏主界面上的各种图像
+- 此外，还有一些非空间信息，如资源数量、当前可用的action集合、选中的单位id、建造队列、当前运载单位中包含的部队列表等
+
+在未来，可能会探索基于RGB信息训练AI，但目前这还是一项非常有挑战的研究
+
+### 行为 Actions
+
+- SC2 API将一些常用动作封装为原子操作
+
+  一些确实需要多个连续操作的行为，以队列的形式传入一个原子操作中
+
+  例如将选中单位跨越地图移动，则需要“选中单位并按m”，“按住shift“，“点击目标点”三个操作
+  
+  这些操作作为队列传入move_screen中
+
+- 有一些action要求带有参数，例如move_screen( queued, screen )
+- 另外一些action则无参数
+- 如果执行了当前不可用的action，则会被认为是错误
+- API每8帧与agent进行一次交互，这将agent的APM限制到了约180左右
+- 并没有super human的API，例如分别控制每一个单位。（即不能直接给unit id来分别控制，需要像人类一样点选）
+
+详见：
+
+[PySC2 actions 文档](https://github.com/DeeCamp18-RL/AlphaSC_wiki/wiki/PySC2-actions-%E6%96%87%E6%A1%A3)
+
+[Action List](https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/pysc2-1.2-docs/Action_List.txt)
+
+[env.md](https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/pysc2-1.2-docs/environment.md)
+
+### mini games描述
+
+所有的mini games都以.SC2Map文件的形式存在，按照游戏地图的方式加载即可
+
+详见：[mini games](https://github.com/DeeCamp18-RL/AlphaSC_wiki/wiki/PySC2-mini-games-%E7%AE%80%E4%BB%8B)
+
+### Raw API
+
+详见：[pysc2 raw api](https://github.com/DeeCamp18-RL/AlphaSC_wiki/wiki/PySC2-paper-%E4%B8%AD%E6%96%87%E6%91%98%E8%A6%81#raw-api)
+
+> SC2也有类似Brood API的raw API，其中observation是一列表的地图上所有可见单位以及它们的属性（单位类别，所有者，坐标，hp等等），但不包括任何视觉成分。战争迷雾仍然存在，但由于没有camera，所以你可以同时看到所有可见单位。这是一个更简单也更精确的表达，但并不match人类从游戏中获取信息的方法。因此使用raw API如同作弊，因为它提供了太多额外信息。
+
+> 使用raw api，动作通过unit identifier直接控制单位或者group，没有选择单位这一操作的必要，这使得agent可以有超过人类的控制接口所允许的精度，因此可以实现超人类的行为。
+
+> 尽管我们没有使用任何来自raw api的信息来训练我们的agent，它们还是在我们发行的包中被保留，以支持特殊需求。
+
+## 强化学习：Baseline Agents
+
+### 学习算法（略）
+
+- RL
+- Asynchronous Advantage Actor Critic(A3C) [[arxiv]](https://arxiv.org/abs/1602.01783)
+- Policy based method
+
+由于action空间实际上是一个层叠的结构，每一个action（例如移动目标）实际上都是一系列的操作。
+
+如果直接讲这个层叠结构展开，即使输入的是低分辨率的特征图层，模型参数量也将达到上百万。因此这里我们使用"auto-regressive"的方法和chain rule来表述policy：
+
+<img src="https://latex.codecogs.com/gif.latex?\pi&space;(a|s)=\prod_{l=0}^L&space;\pi&space;(a^{l}&space;|&space;a^{<l},&space;s)" title="\pi (a|s)=\prod_{l=0}^L \pi (a^{l} | a^{<l}, s)" />
+
+### Agent模型结构
+![sc2le-3](https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/wiki_images/SC2LE_3.png)
+
+#### Atari-net Agent
+
+- 特征图层经过两层卷积，参数分别为(filters=16, size=8, stride=4)和(filters=32, size=4, stride=2)
+- 激活函数ReLU
+
+#### FullyConv Agent
+
+- 为了保留更多的空间信息
+- Conv2D(16, size=5, no stride) + Conv2D(32, size=3, no stride)
+- 非空间信息以广播（broadcast）的形式与卷积结果融合
+- 非空间全连接层节点数256，activation=ReLU
+- 空间信息由一个1x1卷积生成
+
+#### FullyConv LSTM Agent
+
+- 带有记忆功能的Agent
+
+#### Random agents
+
+- Random policy，从所有可用的action中随机选择一个。它证明了action空间的巨大及输出合理action的难度
+- Random search 随机初始化一批policy networks，评估20个episodes，保留分值最高的那个network
+
+#### Results
+
+![sc2le-4](https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/wiki_images/SC2LE_4.png)
+
+- RL AI与游戏内置AI对战得到的结果，Full game
+- 使用A3C算法，预估步数K=40，优化器=RMSProp，学习率介于<img src="https://latex.codecogs.com/gif.latex?(10^{-5},&space;10^{-3})" title="(10^{-5}, 10^{-3})" />，并带有线性退火
+- 不令人意外的是，RL AI基本上打不过内置AI。但这三个agent中，反而是无记忆的FullyConv的表现相对较好
+- mini games的表现，图略
+
