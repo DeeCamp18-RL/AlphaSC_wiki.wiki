@@ -177,3 +177,28 @@ SC2的游戏界面是3D渲染的，但SC2 API并不渲染RGB图像，而是生�
 - 不令人意外的是，RL AI基本上打不过内置AI。但这三个agent中，反而是无记忆的FullyConv的表现相对较好
 - mini games的表现，图略
 
+## Replays监督学习（欢迎勘误）
+
+- 得益于战网天梯，暴雪有上百万局对战回放Replays
+- 原论文中有一些对人类操作的分析和统计数据
+- 监督学习这里，使用的都是不带记忆的网络结构
+- 将对战replays录像拆分为若干帧，使用每一幅画面训练模型，画面之间没有关联
+- 由于平局非常少（在所有对战中占比不到1%），设置预测结果为二分类，1=win, 0=loss or tie
+
+### value predictions
+
+![sc2le-5](https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/wiki_images/SC2LE_5.png)
+
+- 由于reward被划分为2类，实际上就是通过观察游戏画面，给出胜率预测
+
+### policy predictions
+
+![sc2le-6](https://github.com/DeeCamp18-RL/AlphaSC_wiki/blob/master/wiki_images/SC2LE_6.png)
+
+
+- 预测的是当前状态下，玩家会执行什么action
+- 使用一个mask过滤当前不可用的action
+
+## 总结
+
+略
