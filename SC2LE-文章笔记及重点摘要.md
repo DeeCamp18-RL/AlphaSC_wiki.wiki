@@ -89,6 +89,8 @@ SC2的游戏界面是3D渲染的，但SC2 API并不渲染RGB图像，而是生�
 
 在未来，可能会探索基于RGB信息训练AI，但目前这还是一项非常有挑战的研究
 
+参考资料：[PySC2 observation](https://github.com/DeeCamp18-RL/AlphaSC_wiki/wiki/PySC2-observation-%E6%96%87%E6%A1%A3)
+
 ### 行为 Actions
 
 - SC2 API将一些常用动作封装为原子操作
