@@ -52,13 +52,16 @@ class Config:
         return self.map + self.sz
 
     def full_id():
-        is self.run_id == -1?
+        is self.run_id == -1 ?
             return self.map + self.sz
         return self.map + self.sz + "/" + self.run_id
 
-    # 与 action 相关
+    # 与 action args 相关
     def policy_dims():
-        return [(len(self.acts), 0)] + [获取该arg的最大size(对点获取0), 是否spectial] for arg in self.act_args]
+        list = [ (len(self.acts), 0) ]
+        for arg in self.act_args:
+            list.append( (获取该arg的最大size(对点获取0), 是否spectial) )
+        return list
 
     # 与 feature 相关
     def screen_dims():
@@ -66,10 +69,15 @@ class Config:
         # 例如当前 SCREEN_FEATURE 只 启用了 visibility_map
         return [ 4 ]
     
-    # 与 feature 相关
-    def minimap_dims(:)
+    def minimap_dims():
         # 同screen_dims 返回minimap的
         return [ 4, 2]
+
+    def non_spatial_dims():
+        # 同screen_dims 但是通过预定义的变量NON_SPATIAL_FEATURES 返回
+        return [ (11,), (524,)]
+
+
 
     # 获取大属性下所有子属性的范围
     def _dims(_type):
@@ -86,6 +94,27 @@ class Config:
         feats = getattr(features, 'SCREEN_FEATURES')
         return [feats.f_name for f_name in self.feats.[screen_features]]
         example : return [feature.SCREEN_FEATURES["visibility_map"]]
+
+    def preprocess(obs):
+        
+    def _preprocess(obs, _type):
+        if _type in "non_spatial":
+            list = []
+            for ob in obs:
+                list.append(_preprocess_non_spatial)
+            return np.array(list)
+        spatial = 
+
+    def _preprocess_non_spatial(ob, _type):
+        if _type == "available_actions":
+            return [524的一维数组，可选的地方为1，其余地方为0]
+        return ob[_type]
+    
+    def save():
+        储存json
+
+    def _load():
+        加载json    
 
 ```
 
